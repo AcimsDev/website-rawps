@@ -1,0 +1,756 @@
+/* Reusable Components: Masthead, Grass-Dirt Nav Bar, Quest Windows, Buttons, Shop Cards, Modals, Hotbar & Ground Footer */
+
+/* === STICKY MASTHEAD + SHOP GRASS-DIRT BAR === */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 10px var(--gutter) 0;
+  background: linear-gradient(180deg, rgba(63, 156, 204, 0.94) 0%, rgba(63, 156, 204, 0.72) 78%, transparent 100%);
+  backdrop-filter: blur(6px);
+}
+
+.masthead-inner {
+  max-width: var(--layout-max);
+  margin-inline: auto;
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--well);
+  border: 3px solid var(--frame);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  box-shadow: 0 3px 0 rgba(11, 47, 64, 0.45);
+}
+
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  -webkit-text-stroke: 0.8px #8c4a00;
+  filter: drop-shadow(1px 2px 0 #000000);
+}
+
+.brand-sub {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--cream);
+  text-shadow: var(--ts);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.masthead-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Quest Nameplate Pill */
+.nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 2px solid var(--frame);
+  box-shadow: var(--bevel), 0 3px 0 rgba(11, 47, 64, 0.35);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  text-shadow: var(--ts);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.status-dot.is-offline {
+  background: var(--gold);
+  box-shadow: none;
+  animation: none;
+}
+
+/* Grass & Dirt Navigation Bar (Shop UI signature) */
+.dirt-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 12px 18px 10px;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(180deg, var(--grass-top) 0 8px, var(--grass-edge) 8px 12px, var(--dirt-brown) 12px 100%);
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(11, 47, 64, 0.45), inset 0 -3px 0 var(--dirt-dark);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.store-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--r);
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-shadow: 1.5px 1.5px 0 #000000;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.store-nav-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.store-nav-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.store-nav-link.is-active {
+  background: var(--win);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--frame), 0 2px 0 #000000;
+}
+
+.dirt-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dirt-bar-actions .cosmic-button {
+  white-space: nowrap;
+}
+
+/* === QUEST WINDOW SYSTEM === */
+.window {
+  position: relative;
+  background: var(--win);
+  border: var(--frame-w) solid var(--frame);
+  border-radius: var(--r-lg);
+  padding: 0 18px 18px;
+  box-shadow: var(--drop), var(--bevel);
+}
+
+.window-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -18px 14px;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #358eb3 0%, var(--panel) 100%);
+  border-bottom: 3px solid var(--frame-dark);
+  border-radius: 7px 7px 0 0;
+}
+
+.window-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.window-title img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.window-title h1,
+.window-title h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: var(--ts-2);
+}
+
+.panel-well {
+  background: var(--panel);
+  border: 2px solid var(--frame-dark);
+  border-radius: var(--r);
+  padding: 14px;
+  box-shadow: var(--bevel);
+}
+
+.panel-deep {
+  background: var(--well);
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  padding: 12px;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* === BUTTONS: QUEST .gbtn & SHOP .cosmic-button === */
+.gbtn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: var(--ts);
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 3px 0 var(--ink);
+  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.1s ease;
+}
+
+.gbtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.45s ease;
+}
+
+.gbtn:hover::after {
+  transform: translateX(110%);
+}
+
+.gbtn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.gbtn:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--ink);
+}
+
+.gbtn-green {
+  background: var(--btn-green);
+}
+
+.gbtn-yellow {
+  background: var(--btn-yellow);
+  color: #1f1400;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.gbtn-blue {
+  background: var(--tab);
+}
+
+.gbtn-red {
+  background: var(--btn-red);
+}
+
+.gbtn-sm {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: var(--fs-sm);
+}
+
+.gbtn-lg {
+  min-height: 48px;
+  padding: 10px 22px;
+  font-size: var(--fs-lg);
+}
+
+/* Shop Cosmic Button (Flat Green + Hard Black Offset Shadow) */
+.cosmic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 2px solid #000000;
+  border-radius: 5px;
+  background: var(--cosmic-green);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  text-shadow: 1px 1px 0 #000000;
+  box-shadow: 2.5px 3px 0 0 #000000;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.1s ease;
+}
+
+.cosmic-button:hover {
+  filter: brightness(1.08);
+}
+
+.cosmic-button:active {
+  transform: translate(2px, 3px);
+  box-shadow: 0 0 0 0 #000000;
+}
+
+.cosmic-button--secondary {
+  background: #03afef;
+}
+
+.cosmic-button--outline {
+  background: #ffffff;
+  color: var(--card-text);
+  text-shadow: none;
+  border: 2px solid var(--cosmic-green);
+}
+
+/* === QUEST PROGRESS BAR (.gbar) & ITEM SLOT (.slot) === */
+.gbar {
+  position: relative;
+  height: 22px;
+  max-width: 460px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid #061c26;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.gbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #74f548 0%, #3aaa35 100%);
+  transition: width 0.35s ease;
+}
+
+.gbar-fill.is-striped {
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.22) 0 10px,
+      transparent 10px 20px
+    ),
+    linear-gradient(180deg, #52d7ff 0%, #1c9fd4 100%);
+  background-size: 28px 28px, 100% 100%;
+  animation: stripeSlide 1.2s linear infinite;
+}
+
+.gbar-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: var(--ts);
+}
+
+.slot {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r);
+  background: var(--well);
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slot-count {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 1px 1px 0 #000000;
+}
+
+/* === NEO-BRUTALIST SHOP CARDS === */
+.store-card {
+  position: relative;
+  background: var(--card-bg);
+  color: var(--card-text);
+  border-radius: var(--r-card);
+  border: 2px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.store-card--tile {
+  background: var(--card-inner-bg);
+}
+
+.store-card-media {
+  position: relative;
+  border-radius: var(--r-card);
+  background: radial-gradient(circle at center, var(--card-glow) 0%, var(--card-inner-bg) 72%);
+  border: 2px solid var(--card-border-subtle);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.store-sunburst {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  opacity: 0.72;
+  pointer-events: none;
+  animation: slowSpin 26s linear infinite;
+}
+
+.store-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.store-badge-legit {
+  color: #15803d;
+}
+
+.store-badge-slot {
+  color: #0284c7;
+}
+
+.store-card-decor {
+  position: absolute;
+  left: 20px;
+  bottom: calc(100% - 8px);
+  width: 68px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.25));
+}
+
+/* === MODAL OVERLAY (SHOP + QUEST HYBRID) === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 28, 40, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.store-modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: var(--card-text);
+  border-radius: 12px;
+  border: 3px solid var(--card-border);
+  box-shadow: -8px 10px 0 0 var(--card-border);
+  padding: 24px;
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-heading);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: var(--btn-red);
+}
+
+/* === TOAST NOTICES (QUEST UI) === */
+.notices {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.notice-toast {
+  background: var(--panel-2);
+  color: #ffffff;
+  border: 3px solid var(--lime);
+  border-radius: var(--r);
+  padding: 10px 16px;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  text-shadow: var(--ts);
+  box-shadow: 0 4px 0 rgba(11, 47, 64, 0.65);
+}
+
+/* === GROUND PARALLAX FOOTER (QUEST + SHOP HYBRID) === */
+.ground-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: 72px;
+}
+
+.hills-stage {
+  position: relative;
+  height: 118px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hills-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-position: bottom center;
+}
+
+.hills-layer--back {
+  background-image: url("../../public/assets/b_hills3.png");
+  background-size: auto 108px;
+  opacity: 0.9;
+}
+
+.hills-layer--mid {
+  background-image: url("../../public/assets/b_hills1.png");
+  background-size: auto 84px;
+}
+
+.hills-layer--front {
+  background-image: url("../../public/assets/b_hills2.png");
+  background-size: auto 76px;
+}
+
+.ground-props {
+  position: relative;
+  max-width: var(--layout-max);
+  margin-inline: auto;
+  height: 100%;
+}
+
+.ground-prop {
+  position: absolute;
+  bottom: 2px;
+  image-rendering: pixelated;
+}
+
+.ground-prop--bench {
+  left: 6%;
+  width: 118px;
+}
+
+.ground-prop--flowers-1 {
+  left: 22%;
+  width: 58px;
+}
+
+.ground-prop--tree {
+  right: 12%;
+  width: 78px;
+}
+
+.ground-prop--flowers-2 {
+  right: 5%;
+  width: 54px;
+}
+
+.store-footer__band {
+  background: linear-gradient(180deg, var(--grass-top) 0 10px, var(--grass-edge) 10px 16px, var(--dirt-brown) 16px 100%);
+  border-top: 3px solid var(--ink);
+  color: #ffffff;
+  padding: 40px var(--gutter) 44px;
+}
+
+.footer-inner {
+  max-width: var(--shop-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-logo-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  background: var(--well);
+  border: 4px solid var(--frame);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+}
+
+.footer-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-tagline {
+  margin: 4px 0 0;
+  color: var(--cream);
+  font-size: var(--fs-sm);
+  text-shadow: var(--ts);
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.footer-link {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--ice);
+  text-shadow: var(--ts);
+}
+
+.footer-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.footer-legal {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* === MOBILE FIXED BOTTOM HOTBAR (QUEST UI <= 767px) === */
+.hotbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .dirt-bar {
+    display: none;
+  }
+  .notices {
+    bottom: 92px;
+  }
+  .ground-footer {
+    padding-bottom: 84px;
+  }
+  .hotbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, var(--grass-top) 0 5px, var(--dirt-brown) 5px 100%);
+    border-top: 3px solid var(--ink);
+    box-shadow: 0 -4px 12px rgba(11, 47, 64, 0.45);
+  }
+  .hotbar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: var(--r);
+    font-size: 11px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: var(--ts);
+  }
+  .hotbar-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .hotbar-btn.is-active {
+    background: var(--win);
+    color: var(--gold);
+    box-shadow: inset 0 0 0 2px var(--frame);
+  }
+}

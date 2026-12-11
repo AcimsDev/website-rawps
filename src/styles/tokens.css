@@ -1,0 +1,100 @@
+/* Design System Tokens — Synthesized from Quest UI & Shop UI References */
+:root {
+  /* Sky & Atmospheric Gradient (Quest UI) */
+  --sky-top: #3f9ccc;
+  --sky-mid: #6dbfe6;
+  --sky-low: #a9e0f7;
+  --sky-grad: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%);
+
+  /* Quest Window & Panel Surfaces */
+  --frame: #8fc0d4;
+  --frame-dark: #5e93a8;
+  --frame-w: 5px;
+  --win: #2a7a9c;
+  --panel: #1d5b76;
+  --panel-2: #164a61;
+  --well: #0f3b4f;
+  --ink: #0b2f40;
+  --tab: #236c8a;
+
+  /* Quest Text & Status Accents */
+  --text: #ffffff;
+  --cream: #fce6ba;
+  --mute: #a9d4e6;
+  --ice: #a5e3fb;
+  --lime: #5ce82f;
+  --gold: #ffd23a;
+  --gold-2: #f39b00;
+  --red: #ff7b6b;
+  --crimson-accent: #e03e36;
+
+  /* Quest Buttons */
+  --btn-green: #3aaa35;
+  --btn-green-hover: #44bf3e;
+  --btn-yellow: #f2bf00;
+  --btn-blue: #6fa9c0;
+  --btn-red: #d6402f;
+  --btn-off: #71858f;
+
+  /* Shop UI Neo-Brutalist Card & Cosmic CTA Tokens */
+  --card-bg: #ffffff;
+  --card-inner-bg: #d9f8ff;
+  --card-border: #03afef;
+  --card-border-subtle: #03afef35;
+  --card-glow: #03afef33;
+  --card-shadow: -8px 10px 0 0 #03afef;
+  --card-heading: #090d16;
+  --card-text: #0f172a;
+  --card-text-muted: #475569;
+  --card-tag-bg: rgba(0, 0, 0, 0.06);
+  --card-tag-border: rgba(0, 0, 0, 0.12);
+
+  --cosmic-green: #43b427;
+  --cosmic-green-light: #60d43a;
+  --stock-green: #2f9e44;
+  --dirt-brown: #4a3324;
+  --dirt-dark: #382519;
+  --grass-top: #52b830;
+  --grass-edge: #3a9420;
+
+  /* Typography */
+  --font-quest: "Nunito", "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-body: "Inter", "Nunito", "Segoe UI", sans-serif;
+  --font-display: "Luckiest Guy", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+
+  /* Shadows & Radii */
+  --ts: 1px 1px 0 #000000;
+  --ts-2: 2px 2px 0 #000000;
+  --drop: 0 4px 0 rgba(11, 47, 64, 0.35);
+  --bevel: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  --r-sm: 4px;
+  --r: 6px;
+  --r-card: 10px;
+  --r-lg: 12px;
+
+  /* Layout Rhythm */
+  --gutter: clamp(12px, 3vw, 32px);
+  --layout-max: 1200px;
+  --shop-max: 1106px;
+  --side-w: 320px;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --side-w: 360px;
+    --layout-max: 1280px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --frame-w: 4px;
+  }
+}
