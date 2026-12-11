@@ -17,7 +17,7 @@ export function renderCommunityPage() {
             <img class="px-art" src="${ASSETS.merchant}" alt="" />
             <h1 id="staff-heading">The People Behind RAW</h1>
           </div>
-          <span class="qpill qpill--gold">Founder &amp; 8 Staff</span>
+          <span class="qpill qpill--gold">Founder &amp; ${STAFF_MEMBERS.length} Staff</span>
         </header>
 
         <!-- Featured Founder Card -->

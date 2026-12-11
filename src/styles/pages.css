@@ -1,4 +1,4 @@
-/* Page-Specific Layouts: Home, Quest Page (.chest + .qrow), Shop Page (Subgrid + Search/Filters), Join & Community */
+/* Page-Specific Layouts: Home, Quest Page (.chest + .qrow), Xsolla-style Shop Page, Join & Community */
 
 .page-stack {
   display: flex;
@@ -7,7 +7,7 @@
   padding-top: 22px;
 }
 
-/* === HOME HERO (QUEST WINDOW + FLOATING ISLANDS) === */
+/* === HOME HERO (QUEST WINDOW + SNOW SERVER NAME + ROBOTO DESC + GROBOLD CTA) === */
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
@@ -23,17 +23,30 @@
   border-radius: 999px;
   background: var(--well);
   border: 2px solid var(--frame);
+  font-family: var(--font-robotic);
   font-size: var(--fs-xs);
-  font-weight: 900;
+  font-weight: 700;
   color: var(--ice);
   text-shadow: var(--ts);
   margin-bottom: 12px;
 }
 
+.hero-server-name {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  text-shadow: 2px 3px 0 #000000;
+}
+
 .hero-title {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-size: clamp(2rem, 4.1vw, 3.1rem);
+  font-weight: 400;
   line-height: 1.06;
   letter-spacing: 0.02em;
   color: #ffffff;
@@ -46,7 +59,10 @@
 
 .hero-desc {
   margin: 0 0 18px;
+  font-family: var(--font-robotic);
   font-size: var(--fs-lg);
+  font-weight: 400;
+  line-height: 1.55;
   color: var(--cream);
   text-shadow: var(--ts);
   max-width: 560px;
@@ -68,7 +84,9 @@
 
 .hero-stat-label {
   display: block;
+  font-family: var(--font-robotic);
   font-size: var(--fs-xs);
+  font-weight: 700;
   color: var(--mute);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -77,11 +95,11 @@
 .hero-stat-value {
   display: block;
   margin-top: 2px;
+  font-family: var(--font-robotic);
   font-size: var(--fs-md);
   font-weight: 900;
   color: #ffffff;
   text-shadow: var(--ts);
-  font-family: var(--font-mono);
 }
 
 .hero-ctas {
@@ -131,14 +149,14 @@
 
 .hero-stage-mascot {
   position: absolute;
-  right: 18px;
+  right: 16px;
   bottom: 14px;
   z-index: 3;
-  width: 78px;
+  width: 72px;
   filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.45));
 }
 
-/* === FEATURES TABS (RAWPS 5 IN-HOUSE SYSTEMS IN QUEST JOURNAL SHELL) === */
+/* === FEATURES TABS === */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -155,8 +173,10 @@
   border: 2px solid var(--ink);
   background: var(--tab);
   color: #ffffff;
-  font-size: var(--fs-sm);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-shadow: var(--ts);
   cursor: pointer;
   box-shadow: 0 3px 0 var(--ink);
@@ -204,7 +224,7 @@
   filter: drop-shadow(0 6px 0 rgba(11, 47, 64, 0.25));
 }
 
-/* === QUEST PAGE SHELL (.layout 2-col: .chest Sidebar + .journal-window) === */
+/* === QUEST PAGE SHELL === */
 .quest-layout {
   display: grid;
   grid-template-columns: var(--side-w) minmax(0, 1fr);
@@ -260,6 +280,7 @@
   border-radius: 999px;
   background: var(--gold);
   color: #1f1400;
+  font-family: var(--font-robotic);
   font-size: var(--fs-xs);
   font-weight: 900;
   border: 2px solid #000000;
@@ -279,6 +300,7 @@
   border: 2px solid var(--ink);
   display: grid;
   place-items: center;
+  font-family: var(--font-robotic);
   font-size: 11px;
   font-weight: 900;
   color: var(--ice);
@@ -289,7 +311,6 @@
   color: #1f1400;
 }
 
-/* Quest Rows (.qrow) */
 .qlist {
   display: flex;
   flex-direction: column;
@@ -356,8 +377,9 @@
   border-radius: var(--r-sm);
   background: var(--well);
   border: 1px solid var(--ink);
+  font-family: var(--font-robotic);
   font-size: var(--fs-xs);
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .qpill--lime {
@@ -374,14 +396,18 @@
 
 .qrow-title {
   margin: 0 0 4px;
-  font-size: var(--fs-lg);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-shadow: var(--ts);
 }
 
 .qrow-desc {
   margin: 0 0 10px;
+  font-family: var(--font-robotic);
   font-size: var(--fs-sm);
+  font-weight: 400;
   color: var(--cream);
 }
 
@@ -397,115 +423,72 @@
   gap: 8px;
 }
 
-/* === SHOP PAGE SHELL (FEATURED HERO + SEARCH/FILTER + SUBGRID CATALOG) === */
+/* === XSOLLA GROWTOPIA SHOP PAGE === */
 .shop-featured {
-  display: flex;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
   align-items: center;
-  padding: 26px;
+  padding: 32px;
 }
 
-.shop-featured-info {
-  flex: 1 1 52%;
+.shop-featured-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #000000;
+}
+
+.shop-featured-desc {
+  margin: 0 0 18px;
+  font-family: var(--font-robotic);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.shop-featured-media-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(3, 175, 239, 0.25);
 }
 
 .shop-featured-media {
-  flex: 1 1 46%;
-  min-height: 260px;
+  min-height: 220px;
   padding: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  background-color: #b5eefa;
+  background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 0%, rgba(3, 175, 239, 0.16) 65%);
+  display: grid;
+  place-items: center;
+  position: relative;
 }
 
 .shop-featured-media img.item-art {
   position: relative;
   z-index: 2;
-  max-height: 155px;
+  max-height: 165px;
   object-fit: contain;
 }
 
-.shop-token-bar {
-  position: relative;
-  z-index: 2;
-  width: 100%;
+.shop-featured-contents {
+  background: var(--card-inner-bg);
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--card-tag-bg);
-  border: 1px solid var(--card-tag-border);
-  font-size: var(--fs-sm);
-  font-weight: 800;
-}
-
-.shop-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 14px;
-  margin-bottom: 24px;
-}
-
-.shop-search-wrap {
-  position: relative;
-  flex: 1 1 250px;
-  max-width: 360px;
-}
-
-.shop-search-input {
-  width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 2px solid var(--card-border);
-  background: #ffffff;
-  color: var(--card-text);
-  font-size: 15px;
-  font-weight: 700;
-  box-shadow: inset 0 2px 4px rgba(1, 45, 55, 0.16), -4px 5px 0 0 var(--card-border);
-}
-
-.shop-filter-group {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
 }
 
-.filter-pill {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 2px solid var(--ink);
-  background: #ffffff;
-  color: var(--card-text);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 2px 3px 0 0 #000000;
-  transition: transform 0.1s ease, background 0.12s ease;
+/* Xsolla Product Card Grid (3 col desktop, 2 col tablet/mobile) */
+.shop-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.filter-pill.is-active {
-  background: var(--gold);
-}
-
-.shop-sort-select {
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 2px solid var(--ink);
-  background: #ffffff;
-  color: var(--card-text);
-  font-size: 14px;
-  font-weight: 800;
-  box-shadow: 2px 3px 0 0 #000000;
-}
-
-/* Subgrid Product Grid (Shop UI Reference) */
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -515,69 +498,191 @@
 .product-tile {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 5;
+  grid-row: span 4;
   gap: 10px;
   padding: 20px 16px 16px;
 }
 
 .product-tile-title {
   margin: 0;
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.18;
-  color: var(--card-heading);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #000000;
 }
 
 .product-tile-art {
-  min-height: 156px;
-  padding: 14px;
+  min-height: 175px;
+  padding: 10px;
+  margin-inline: auto;
+  width: 100%;
 }
 
 .product-tile-art img.item-art {
   position: relative;
   z-index: 2;
-  max-height: 112px;
+  max-height: 145px;
   object-fit: contain;
 }
 
-.product-badges {
+/* Xsolla Mini Item Icon + Quantity Strip Below Artwork */
+.card-content {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  width: 100%;
+  margin: 2px 0 4px;
 }
 
-.product-perks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
+.card-content__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 
-.perk-chip {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--card-tag-bg);
-  border: 1px solid var(--card-tag-border);
-  color: var(--card-text);
+.card-content__image-background {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
+.card-content__image-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-content__quantity {
+  font-family: var(--font-robotic);
+  font-size: 16px;
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.1;
+}
+
+/* Buy + Cart Icon Buttons (Xsolla exact vertical stack) */
 .product-actions {
   display: flex;
   flex-direction: column;
   gap: 8px;
   align-self: end;
+  width: 100%;
 }
 
-.product-price-tag {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--stock-green);
+.new-store-card__buy-button {
+  width: 100%;
+  height: 54px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: 0.03em;
+}
+
+.new-store-card__cart-button {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+/* === CART LIST & QRIS CHECKOUT === */
+.cart-panel {
+  padding: 22px;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-inner-bg);
+  border: 1.5px solid var(--card-border-subtle);
+}
+
+.cart-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1.5px solid var(--card-border);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+
+.cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qty-stepper {
+  display: inline-grid;
+  grid-template-columns: 32px 34px 32px;
+  align-items: center;
+  height: 34px;
+  border-radius: 6px;
+  border: 2px solid #000000;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  height: 100%;
+  border: none;
+  background: #e2e8f0;
+  color: #090d16;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qty-stepper button:hover {
+  background: var(--gold);
+}
+
+.qty-stepper span {
+  text-align: center;
+  font-family: var(--font-robotic);
+  font-size: 14px;
+  font-weight: 900;
+  color: #090d16;
+}
+
+.qris-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.qris-frame {
+  border-radius: 10px;
+  border: 2px solid var(--card-border);
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: -5px 6px 0 0 var(--card-border);
+}
+
+.qris-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
 /* === JOIN / HOSTS & COMMUNITY GRIDS === */
@@ -600,6 +705,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  font-family: var(--font-robotic);
   color: var(--cream);
 }
 
@@ -620,8 +726,8 @@
 }
 
 .staff-avatar {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   border-radius: var(--r);
   background: var(--well);
   border: 2px solid var(--ink);
@@ -635,16 +741,19 @@
   object-fit: contain;
 }
 
+.desc-text {
+  font-family: var(--font-robotic);
+  font-weight: 400;
+}
+
 /* === RESPONSIVE BREAKPOINTS === */
 @media (max-width: 1023px) {
   .hero-grid,
   .feature-showcase,
-  .quest-layout {
-    grid-template-columns: 1fr;
-  }
+  .quest-layout,
   .shop-featured {
-    flex-direction: column;
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .shop-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -655,8 +764,11 @@
 }
 
 @media (max-width: 767px) {
-  .modal-item-grid {
+  .qris-grid {
     grid-template-columns: 1fr !important;
+  }
+  .cart-row {
+    grid-template-columns: 48px minmax(0, 1fr);
   }
   .hero-stats-strip {
     grid-template-columns: 1fr;
@@ -670,6 +782,9 @@
     align-items: center;
     justify-content: space-between;
   }
+  .shop-featured {
+    padding: 18px 14px;
+  }
   .shop-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -681,14 +796,35 @@
     font-size: 16px;
   }
   .product-tile-art {
-    min-height: 112px;
+    min-height: 110px;
+  }
+  .product-tile-art img.item-art {
+    max-height: 92px;
+  }
+  .card-content {
+    gap: 4px 8px;
+  }
+  .card-content__image-background {
+    width: 24px;
+    height: 24px;
+  }
+  .card-content__quantity {
+    font-size: 13px;
+  }
+  .new-store-card__buy-button {
+    height: 42px;
+    font-size: 15px;
+  }
+  .new-store-card__cart-button {
+    height: 34px;
+    min-height: 34px;
   }
   .staff-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .shop-grid {
     grid-template-columns: 1fr;
   }

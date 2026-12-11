@@ -1,80 +1,153 @@
-import { ASSETS, LIMITED_ITEMS, SERVER_INFO } from "../data/rawData.js";
+import { ASSETS, SERVER_INFO, SHOP_ITEMS, formatIDR } from "../data/rawData.js";
+import { getCartDetails } from "../state.js";
+import { renderCartBody } from "./CartList.js";
 import { esc } from "../utils/html.js";
 
-export function renderItemModal(state) {
-  if (!state.selectedItemId) return "";
-  const item = LIMITED_ITEMS.find((i) => i.id === state.selectedItemId);
-  if (!item) return "";
+function renderCartModal(state) {
+  return `
+    <div class="modal-backdrop" data-close-modal="true" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+      <div class="store-modal">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+          <h2 id="cart-modal-title" style="margin:0; font-size:26px; font-weight:900; color:var(--card-heading);">
+            List Keranjang Belanja
+          </h2>
+          <button type="button" class="modal-close" data-close-modal="true" aria-label="Tutup keranjang">×</button>
+        </div>
+
+        ${renderCartBody(state)}
+      </div>
+    </div>
+  `;
+}
+
+function renderQrisModal(state) {
+  let orderLines = [];
+  let total = 0;
+
+  if (state.directBuyItemId) {
+    const item = SHOP_ITEMS.find((i) => i.id === state.directBuyItemId);
+    if (item) {
+      orderLines = [{ item, qty: 1, subtotal: item.priceNum }];
+      total = item.priceNum;
+    }
+  } else {
+    const details = getCartDetails(state);
+    orderLines = details.items;
+    total = details.totalPrice;
+  }
+
+  if (!orderLines.length) return "";
+
+  const orderSummaryText = [
+    "=== RAW PRIVATE ORDER ===",
+    ...orderLines.map(
+      ({ item, qty, subtotal }) => `- ${item.name} (${item.category}) x${qty} = ${formatIDR(subtotal)}`
+    ),
+    `TOTAL: ${formatIDR(total)}`,
+    `Metode: QRIS (Botak Shop)`,
+    `Discord: ${SERVER_INFO.discordHandle}`,
+  ].join("\n");
 
   return `
-    <div class="modal-backdrop" data-close-modal="true" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
-      <div class="store-modal">
-        <button type="button" class="modal-close" data-close-modal="true" aria-label="Close item details">×</button>
+    <div class="modal-backdrop" data-close-modal="true" role="dialog" aria-modal="true" aria-labelledby="qris-modal-title">
+      <div class="store-modal" style="max-width: 760px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+          <h2 id="qris-modal-title" style="margin:0; font-size:24px; font-weight:900; color:var(--card-heading);">
+            Pembayaran QRIS — RAW Private
+          </h2>
+          <button type="button" class="modal-close" data-close-modal="true" aria-label="Tutup modal QRIS">×</button>
+        </div>
 
-        <div class="modal-item-grid" style="display:grid; grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); gap: 20px; align-items: start;">
-          <div class="store-card-media" style="min-height: 220px; padding: 18px;">
-            <img class="store-sunburst" src="${ASSETS.sunburst}" alt="" aria-hidden="true" />
-            <img class="px-art" src="${item.icon}" alt="${esc(item.name)}" style="position:relative; z-index:2; max-height:130px; object-fit:contain;" />
+        <div class="qris-grid">
+          <div>
+            <div class="qris-frame">
+              <img src="${ASSETS.qris}" alt="QRIS Pembayaran RAW Private Botak Shop" />
+            </div>
+            <a
+              href="${ASSETS.qris}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cosmic-button cosmic-button--outline"
+              style="width:100%; margin-top:10px; font-size:14px;"
+            >
+              Buka Gambar QRIS ↗
+            </a>
           </div>
 
           <div>
-            <div class="product-badges" style="margin-bottom: 10px;">
-              <span class="store-discount-badge store-badge-legit">${esc(item.badge)}</span>
-              <span class="store-discount-badge store-badge-slot">Slot: ${esc(item.slot)}</span>
+            <div style="font-size:12px; font-weight:800; color:var(--card-text-muted); text-transform:uppercase; margin-bottom:8px;">
+              Ringkasan Pesanan
             </div>
 
-            <h2 id="modal-item-title" style="margin: 0 0 6px; font-size: 28px; font-weight: 900; color: var(--card-heading);">
-              ${esc(item.name)}
-            </h2>
-
-            <div class="product-price-tag" style="font-size: 22px; margin-bottom: 14px;">
-              ${esc(item.priceText)}
-            </div>
-
-            <div style="margin-bottom: 14px;">
-              <div style="font-size: 13px; font-weight: 800; color: var(--card-text-muted); text-transform: uppercase; margin-bottom: 6px;">
-                Item Perks
-              </div>
-              <ul class="product-perks">
-                ${item.perks.map((perk) => `<li class="perk-chip">${esc(perk)}</li>`).join("")}
-              </ul>
-            </div>
-
-            ${
-              item.extraDrops.length
-                ? `
-              <div style="margin-bottom: 16px;">
-                <div style="font-size: 13px; font-weight: 800; color: var(--card-text-muted); text-transform: uppercase; margin-bottom: 6px;">
-                  Extra Drops
+            <div class="cart-list" style="margin-bottom:14px;">
+              ${orderLines
+                .map(
+                  ({ item, qty, subtotal }) => `
+                <div class="cart-row" style="grid-template-columns: 44px minmax(0, 1fr) auto;">
+                  <div class="cart-thumb" style="width:44px; height:44px;">
+                    <img class="px-art" src="${item.image}" alt="${esc(item.name)}" />
+                  </div>
+                  <div>
+                    <div style="font-weight:900; font-size:14px; color:var(--card-heading);">
+                      ${esc(item.name)} × ${qty}
+                    </div>
+                    <div style="font-size:12px; color:var(--card-text-muted);">${esc(item.category)}</div>
+                  </div>
+                  <strong style="font-family:var(--font-mono); color:var(--stock-green); font-size:14px;">
+                    ${esc(formatIDR(subtotal))}
+                  </strong>
                 </div>
-                <ul class="product-perks">
-                  ${item.extraDrops.map((drop) => `<li class="perk-chip" style="background:#e0f2fe; border-color:#03afef;">${esc(drop)}</li>`).join("")}
-                </ul>
-              </div>
-            `
-                : ""
-            }
-
-            <div style="padding: 12px; border-radius: 8px; background: var(--card-inner-bg); border: 1px solid var(--card-border); font-size: 13px; margin-bottom: 16px;">
-              <strong>Official Order Process:</strong> Rare items that only drop on RAW Private are ordered directly through a ticket in our official Discord server. No automated web checkout is active.
+              `
+                )
+                .join("")}
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap: 10px;">
+            <div style="padding:12px 14px; border-radius:8px; background:var(--card-inner-bg); border:2px solid var(--card-border); margin-bottom:14px;">
+              <div style="font-size:12px; font-weight:800; color:var(--card-text-muted); text-transform:uppercase;">
+                Total Transfer QRIS
+              </div>
+              <div style="font-family:var(--font-mono); font-size:26px; font-weight:700; color:var(--stock-green);">
+                ${esc(formatIDR(total))}
+              </div>
+            </div>
+
+            <ol style="margin:0 0 16px; padding-left:18px; font-size:13px; color:var(--card-text); display:flex; flex-direction:column; gap:5px;">
+              <li>Scan QRIS di samping melalui e-wallet atau mobile banking sesuai nominal total.</li>
+              <li>Salin ringkasan pesanan di bawah ini.</li>
+              <li>Kirim bukti transfer &amp; ringkasan pesanan melalui tiket di Discord resmi <strong>${esc(SERVER_INFO.discordHandle)}</strong>.</li>
+            </ol>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button
+                type="button"
+                class="cosmic-button cosmic-button--outline"
+                data-copy="${esc(orderSummaryText)}"
+                data-copy-msg="Ringkasan order disalin!"
+              >
+                Copy Ringkasan Order
+              </button>
               <a
                 class="cosmic-button"
                 href="${SERVER_INFO.discordUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Buy on Discord
+                Konfirmasi di Discord
               </a>
-              <button type="button" class="cosmic-button cosmic-button--outline" data-close-modal="true">
-                Back to Shop
-              </button>
             </div>
           </div>
         </div>
       </div>
     </div>
   `;
+}
+
+export function renderItemModal(state) {
+  if (state.modalMode === "cart") {
+    return renderCartModal(state);
+  }
+  if (state.modalMode === "qris") {
+    return renderQrisModal(state);
+  }
+  return "";
 }

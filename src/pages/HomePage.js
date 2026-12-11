@@ -1,4 +1,4 @@
-import { ASSETS, FEATURES, LIMITED_ITEMS, SERVER_INFO } from "../data/rawData.js";
+import { ASSETS, FEATURES, SERVER_INFO, SHOP_ITEMS, STAFF_MEMBERS } from "../data/rawData.js";
 import { renderShopTile } from "../components/ShopCard.js";
 import { renderHostsGuide } from "../components/HostsGuide.js";
 import { esc } from "../utils/html.js";
@@ -6,7 +6,7 @@ import { esc } from "../utils/html.js";
 export function renderHomePage(state) {
   const activeFeature =
     FEATURES.find((f) => f.id === state.activeFeatureId) || FEATURES[0];
-  const featuredPreview = LIMITED_ITEMS.filter((item) => item.featured).slice(0, 4);
+  const featuredPreview = SHOP_ITEMS.filter((item) => item.featured).slice(0, 4);
 
   const playerLabel =
     !state.status.loading && state.status.online && typeof state.status.players === "number"
@@ -18,11 +18,11 @@ export function renderHomePage(state) {
 
   return `
     <div class="container-quest page-stack">
-      <!-- HERO WINDOW (Quest Window Structure + Floating Island Scenery) -->
+      <!-- HERO WINDOW -->
       <section class="window" aria-labelledby="hero-heading">
         <header class="window-title">
           <div class="window-title-left">
-            <img class="px-art" src="${ASSETS.logoCrest}" alt="" />
+            <img src="${ASSETS.rawLogo}" alt="RAW Private Logo" style="border-radius:6px;" />
             <h1>RAW Private Server</h1>
           </div>
           <span class="qpill qpill--lime">
@@ -37,6 +37,8 @@ export function renderHomePage(state) {
               <span>•</span>
               <span>In-House Economy</span>
             </div>
+
+            <div class="hero-server-name">RAW Private Server</div>
 
             <h2 id="hero-heading" class="hero-title">
               Forged under the <span>crimson moon.</span>
@@ -67,7 +69,7 @@ export function renderHomePage(state) {
                 Explore Quests
               </a>
               <a href="#/shop" data-route="/shop" class="cosmic-button">
-                Browse Limited Shop
+                Open Shop
               </a>
             </div>
           </div>
@@ -76,12 +78,12 @@ export function renderHomePage(state) {
             <img class="hero-stage-side hero-stage-side--left px-art" src="${ASSETS.floatWoods}" alt="" aria-hidden="true" />
             <img class="hero-stage-side hero-stage-side--right px-art" src="${ASSETS.floatTower}" alt="" aria-hidden="true" />
             <img class="hero-stage-island px-art" src="${ASSETS.floatCastle}" alt="RAW Private Floating Citadel" />
-            <img class="hero-stage-mascot px-art" src="${ASSETS.crimsonSpirit}" alt="RAW Private Crimson Guardian" />
+            <img class="hero-stage-mascot px-art" src="${ASSETS.wizard}" alt="RAW Private Guide" />
           </div>
         </div>
       </section>
 
-      <!-- 5 IN-HOUSE FEATURES (Interactive Quest Journal Tabs) -->
+      <!-- 5 IN-HOUSE FEATURES -->
       <section class="window" aria-labelledby="features-heading">
         <header class="window-title">
           <div class="window-title-left">
@@ -91,7 +93,7 @@ export function renderHomePage(state) {
           <span class="qpill qpill--gold">5 In-House Systems</span>
         </header>
 
-        <p style="margin: 0 0 14px; color: var(--cream);">
+        <p class="desc-text" style="margin: 0 0 14px; color: var(--cream);">
           ${esc(SERVER_INFO.subDescription)}
         </p>
 
@@ -115,13 +117,13 @@ export function renderHomePage(state) {
         <div class="panel-well feature-showcase" role="tabpanel">
           <div>
             <span class="qpill qpill--ice" style="margin-bottom: 10px;">${esc(activeFeature.badge)}</span>
-            <h3 style="margin: 0 0 8px; font-size: 24px; font-weight: 900; text-shadow: var(--ts);">
+            <h3 style="margin: 0 0 8px; font-family: var(--font-display); font-size: 24px; font-weight: 400; text-shadow: var(--ts);">
               ${esc(activeFeature.title)}
             </h3>
-            <p style="margin: 0 0 14px; color: var(--cream); font-size: var(--fs-md);">
+            <p class="desc-text" style="margin: 0 0 14px; color: var(--cream); font-size: var(--fs-md);">
               ${esc(activeFeature.summary)}
             </p>
-            <ul style="margin: 0 0 16px; padding-left: 18px; color: #ffffff; display:flex; flex-direction:column; gap:6px;">
+            <ul class="desc-text" style="margin: 0 0 16px; padding-left: 18px; color: #ffffff; display:flex; flex-direction:column; gap:6px;">
               ${activeFeature.details.map((d) => `<li>${esc(d)}</li>`).join("")}
             </ul>
             ${
@@ -138,33 +140,29 @@ export function renderHomePage(state) {
         </div>
       </section>
 
-      <!-- LIMITED ITEMS PREVIEW (Shop UI Gold Display Heading + Subgrid Cards) -->
+      <!-- SHOP PREVIEW (Clean Centered Heading + Xsolla Cards) -->
       <section class="container-shop" style="padding-inline:0;" aria-labelledby="home-limited-heading">
-        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom: 18px;">
-          <div>
-            <h2 id="home-limited-heading" class="store-section-heading" style="margin-bottom: 6px;">
-              Limited Items
-            </h2>
-            <p class="store-section-sub" style="margin: 0;">
-              Rare items that only drop here. Pick one, then order it through a ticket in our Discord.
-            </p>
-          </div>
-          <a href="#/shop" data-route="/shop" class="cosmic-button">
-            See All 16 Items →
-          </a>
+        <h2 id="home-limited-heading" class="store-section-heading has-decor-clearance">
+          RAW Private Shop
+        </h2>
+
+        <div class="shop-grid" style="grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));">
+          ${featuredPreview
+            .map((item, idx) => renderShopTile(item, { decor: idx === 0 ? ASSETS.crateBlue : null }))
+            .join("")}
         </div>
 
-        <div class="shop-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-          ${featuredPreview
-            .map((item, idx) => renderShopTile(item, { showDecor: idx === 0 }))
-            .join("")}
+        <div style="text-align:center; margin-top: 26px;">
+          <a href="#/shop" data-route="/shop" class="cosmic-button" style="min-height: 48px; padding: 10px 28px;">
+            Buka Semua Item Shop (${SHOP_ITEMS.length}) →
+          </a>
         </div>
       </section>
 
       <!-- QUICK HOW TO JOIN -->
       ${renderHostsGuide(state)}
 
-      <!-- COMMUNITY & QUICK NAVIGATION STRIP -->
+      <!-- COMMUNITY CTA -->
       <section class="window" aria-labelledby="community-cta-heading">
         <header class="window-title">
           <div class="window-title-left">
@@ -175,11 +173,11 @@ export function renderHomePage(state) {
 
         <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
           <div style="max-width: 660px;">
-            <p style="margin: 0 0 8px; color: var(--cream);">
-              Meet RAWPS and the 8-member staff team keeping scripts, events, and server security fair — plus read the 5 house rules before trading.
+            <p class="desc-text" style="margin: 0 0 8px; color: var(--cream);">
+              Meet RAWPS and the ${STAFF_MEMBERS.length}-member staff team keeping scripts, events, and server security fair — plus read the 5 house rules before trading.
             </p>
-            <p style="margin: 0; font-size: var(--fs-sm); color: var(--ice);">
-              Official community &amp; ticket appeals happen exclusively on our Discord server.
+            <p class="desc-text" style="margin: 0; font-size: var(--fs-sm); color: var(--ice);">
+              Official community &amp; ticket appeals happen exclusively on ${esc(SERVER_INFO.discordHandle)}.
             </p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">

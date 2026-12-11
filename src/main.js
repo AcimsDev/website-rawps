@@ -1,5 +1,14 @@
-import { SERVER_INFO } from "./data/rawData.js";
-import { state, setState, subscribe } from "./state.js";
+import { SERVER_INFO, SHOP_ITEMS } from "./data/rawData.js";
+import {
+  state,
+  setState,
+  subscribe,
+  addToCart,
+  updateCartQty,
+  removeFromCart,
+  clearCart,
+  pushToast,
+} from "./state.js";
 import { initRouter, navigate } from "./router.js";
 import { renderMasthead, renderHotbar } from "./components/Navbar.js";
 import { renderFooter } from "./components/Footer.js";
@@ -23,7 +32,7 @@ const PAGE_RENDERERS = {
 const PAGE_TITLES = {
   "/": "RAW Private Server | Quests, Shop & Community",
   "/quests": "Quests & Daily Rewards | RAW Private Server",
-  "/shop": "Limited Items Shop | RAW Private Server",
+  "/shop": "Shop & QRIS | RAW Private Server",
   "/join": "How to Join (159.195.91.17) | RAW Private Server",
   "/community": "Staff & House Rules | RAW Private Server",
 };
@@ -38,12 +47,6 @@ const toastEl = document.getElementById("toast-root");
 let lastRoute = null;
 
 function render(currentState) {
-  // Preserve search cursor if user is actively typing in #shop-search
-  const activeEl = document.activeElement;
-  const preserveSearch = activeEl && activeEl.id === "shop-search";
-  const selStart = preserveSearch ? activeEl.selectionStart : null;
-  const selEnd = preserveSearch ? activeEl.selectionEnd : null;
-
   headerEl.innerHTML = renderMasthead(currentState);
   hotbarEl.innerHTML = renderHotbar(currentState);
 
@@ -58,16 +61,6 @@ function render(currentState) {
 
   modalEl.innerHTML = renderItemModal(currentState);
   toastEl.innerHTML = renderToasts(currentState);
-
-  if (preserveSearch) {
-    const nextSearch = document.getElementById("shop-search");
-    if (nextSearch) {
-      nextSearch.focus({ preventScroll: true });
-      if (selStart !== null && selEnd !== null) {
-        nextSearch.setSelectionRange(selStart, selEnd);
-      }
-    }
-  }
 }
 
 let statusPollTimer = null;
@@ -146,45 +139,73 @@ function bindEvents() {
       return;
     }
 
-    const slotBtn = e.target.closest("[data-shop-slot]");
-    if (slotBtn) {
-      setState({ shopSlot: slotBtn.getAttribute("data-shop-slot") });
+    const buyNowBtn = e.target.closest("[data-buy-now]");
+    if (buyNowBtn) {
+      const id = buyNowBtn.getAttribute("data-buy-now");
+      setState({ modalMode: "qris", directBuyItemId: id });
       return;
     }
 
-    const resetShopBtn = e.target.closest("[data-reset-shop]");
-    if (resetShopBtn) {
-      setState({ shopSearch: "", shopSlot: "All", shopSort: "newest" });
+    const addCartBtn = e.target.closest("[data-add-cart]");
+    if (addCartBtn) {
+      const id = addCartBtn.getAttribute("data-add-cart");
+      const item = SHOP_ITEMS.find((i) => i.id === id);
+      addToCart(id);
+      pushToast(item ? `${item.name} masuk ke keranjang!` : "Ditambahkan ke keranjang!");
       return;
     }
 
-    const openItemBtn = e.target.closest("[data-open-item]");
-    if (openItemBtn) {
-      setState({ selectedItemId: openItemBtn.getAttribute("data-open-item") });
+    const openCartBtn = e.target.closest("[data-open-cart]");
+    if (openCartBtn) {
+      setState({ modalMode: "cart", directBuyItemId: null });
+      return;
+    }
+
+    const decBtn = e.target.closest("[data-cart-dec]");
+    if (decBtn) {
+      updateCartQty(decBtn.getAttribute("data-cart-dec"), -1);
+      return;
+    }
+
+    const incBtn = e.target.closest("[data-cart-inc]");
+    if (incBtn) {
+      updateCartQty(incBtn.getAttribute("data-cart-inc"), 1);
+      return;
+    }
+
+    const removeBtn = e.target.closest("[data-cart-remove]");
+    if (removeBtn) {
+      removeFromCart(removeBtn.getAttribute("data-cart-remove"));
+      return;
+    }
+
+    const clearBtn = e.target.closest("[data-cart-clear]");
+    if (clearBtn) {
+      clearCart();
+      pushToast("Keranjang dikosongkan.");
+      return;
+    }
+
+    const checkoutBtn = e.target.closest("[data-checkout-qris]");
+    if (checkoutBtn) {
+      setState({ modalMode: "qris", directBuyItemId: null });
       return;
     }
 
     const closeModalTarget = e.target.closest("[data-close-modal]");
-    if (closeModalTarget && (e.target === closeModalTarget || closeModalTarget.classList.contains("modal-close") || closeModalTarget.tagName === "BUTTON")) {
-      setState({ selectedItemId: null });
-    }
-  });
-
-  document.addEventListener("input", (e) => {
-    if (e.target && e.target.id === "shop-search") {
-      setState({ shopSearch: e.target.value });
-    }
-  });
-
-  document.addEventListener("change", (e) => {
-    if (e.target && e.target.id === "shop-sort") {
-      setState({ shopSort: e.target.value });
+    if (
+      closeModalTarget &&
+      (e.target === closeModalTarget ||
+        closeModalTarget.classList.contains("modal-close") ||
+        closeModalTarget.tagName === "BUTTON")
+    ) {
+      setState({ modalMode: null, directBuyItemId: null });
     }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.selectedItemId) {
-      setState({ selectedItemId: null });
+    if (e.key === "Escape" && state.modalMode) {
+      setState({ modalMode: null, directBuyItemId: null });
     }
   });
 }

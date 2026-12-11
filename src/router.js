@@ -22,7 +22,7 @@ export function navigate(path) {
 export function initRouter() {
   const sync = () => {
     const route = parseRoute(window.location.hash);
-    setState({ route, selectedItemId: null });
+    setState({ route, modalMode: null, directBuyItemId: null });
   };
   window.addEventListener("hashchange", sync);
   sync();

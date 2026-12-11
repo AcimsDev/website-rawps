@@ -58,10 +58,11 @@
   --grass-edge: #3a9420;
 
   /* Typography */
-  --font-quest: "Nunito", "Century Gothic", "Trebuchet MS", sans-serif;
-  --font-body: "Inter", "Nunito", "Segoe UI", sans-serif;
-  --font-display: "Luckiest Guy", cursive;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-robotic: "Roboto", system-ui, -apple-system, sans-serif;
+  --font-quest: "Nunito", "Roboto", "Trebuchet MS", sans-serif;
+  --font-body: "Roboto", "Inter", system-ui, sans-serif;
+  --font-display: "GROBOLD", "Luckiest Guy", cursive;
+  --font-mono: "Roboto", ui-monospace, SFMono-Regular, monospace;
 
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;

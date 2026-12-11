@@ -1,16 +1,19 @@
 import { ASSETS, SERVER_INFO } from "../data/rawData.js";
+import { getCartDetails } from "../state.js";
+import { CART_ICON_SVG } from "./ShopCard.js";
 import { esc } from "../utils/html.js";
 
 const NAV_ITEMS = [
   { path: "/", label: "Home", shortLabel: "Home", icon: ASSETS.floatCastle },
-  { path: "/quests", label: "Quests", shortLabel: "Quests", icon: ASSETS.questScroll },
-  { path: "/shop", label: "Shop", shortLabel: "Shop", icon: ASSETS.chest },
-  { path: "/join", label: "How to Join", shortLabel: "Join", icon: ASSETS.docPencil },
+  { path: "/quests", label: "Quests", shortLabel: "Quests", icon: ASSETS.roadToGlory },
+  { path: "/shop", label: "Shop", shortLabel: "Shop", icon: ASSETS.crateBlue },
+  { path: "/join", label: "How to Join", shortLabel: "Join", icon: ASSETS.guideBook },
   { path: "/community", label: "Community", shortLabel: "Staff", icon: ASSETS.bulletin },
 ];
 
 export function renderMasthead(state) {
   const { status, route } = state;
+  const { totalCount } = getCartDetails(state);
   let statusText = "Checking server...";
   let dotClass = "status-dot is-offline";
 
@@ -30,7 +33,7 @@ export function renderMasthead(state) {
         <div class="masthead-top">
           <a href="#/" class="brand-lockup" data-route="/">
             <span class="brand-badge">
-              <img class="px-art" src="${ASSETS.logoCrest}" alt="RAW Private Emblem" />
+              <img src="${ASSETS.rawLogo}" alt="RAW Private Logo" />
             </span>
             <span class="brand-text">
               <span class="brand-title">RAW PRIVATE</span>
@@ -50,6 +53,16 @@ export function renderMasthead(state) {
               data-copy-msg="Server IP ${esc(SERVER_INFO.ip)} copied!"
             >
               IP: ${esc(SERVER_INFO.ip)}
+            </button>
+            <button
+              type="button"
+              class="cosmic-button cosmic-button--cart-icon"
+              data-open-cart="true"
+              aria-label="Buka keranjang (${totalCount} item)"
+              style="min-height: 34px; padding: 4px 10px; font-size: 14px;"
+            >
+              ${CART_ICON_SVG}
+              <span class="cart-badge-pill">${totalCount}</span>
             </button>
           </div>
         </div>
@@ -72,6 +85,16 @@ export function renderMasthead(state) {
           </div>
 
           <div class="dirt-bar-actions">
+            <button
+              type="button"
+              class="cosmic-button cosmic-button--cart-icon"
+              data-open-cart="true"
+              aria-label="Buka keranjang (${totalCount} item)"
+            >
+              ${CART_ICON_SVG}
+              <span>Cart</span>
+              <span class="cart-badge-pill">${totalCount}</span>
+            </button>
             <a
               class="cosmic-button"
               href="${SERVER_INFO.discordUrl}"

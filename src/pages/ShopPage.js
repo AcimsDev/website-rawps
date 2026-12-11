@@ -1,164 +1,108 @@
-import { ASSETS, LIMITED_ITEMS, SERVER_INFO } from "../data/rawData.js";
-import { renderShopTile } from "../components/ShopCard.js";
+import {
+  ASSETS,
+  SERVER_INFO,
+  SHOP_CATEGORIES,
+  SHOP_ITEMS,
+} from "../data/rawData.js";
+import { renderShopTile, CART_ICON_SVG } from "../components/ShopCard.js";
+import { renderCartBody } from "../components/CartList.js";
 import { esc } from "../utils/html.js";
 
-const SLOT_FILTERS = ["All", "Hand", "Feet", "Neck", "Back", "Ancestral"];
-
-export function getFilteredShopItems(state) {
-  const query = (state.shopSearch || "").trim().toLowerCase();
-  const slot = state.shopSlot || "All";
-  const sort = state.shopSort || "newest";
-
-  const filtered = LIMITED_ITEMS.filter((item) => {
-    const slotMatch = slot === "All" || item.slot === slot;
-    if (!slotMatch) return false;
-    if (!query) return true;
-    const haystack = [item.name, item.slot, ...item.perks, ...item.extraDrops]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(query);
-  });
-
-  if (sort === "price-asc") {
-    return [...filtered].sort((a, b) => a.priceNum - b.priceNum);
-  }
-  if (sort === "price-desc") {
-    return [...filtered].sort((a, b) => b.priceNum - a.priceNum);
-  }
-  return [...filtered].sort((a, b) => a.order - b.order);
-}
-
 export function renderShopPage(state) {
-  const featuredItem = LIMITED_ITEMS[0]; // Black Dragon Ancestral
-  const items = getFilteredShopItems(state);
+  const featuredItem = SHOP_ITEMS[0]; // Growpass (129.999 IDR)
 
   return `
     <div class="container-shop page-stack">
-      <!-- FEATURED ITEM HERO CARD (Shop UI Reference) -->
+      <!-- FEATURED GROWPASS CARD (Clean Xsolla Featured Layout) -->
       <section aria-labelledby="featured-shop-title">
         <article class="store-card shop-featured">
-          <div class="shop-featured-info">
-            <div class="product-badges" style="margin-bottom: 10px;">
-              <span class="store-discount-badge store-badge-legit">${esc(featuredItem.badge)}</span>
-              <span class="store-discount-badge store-badge-slot">Featured • ${esc(featuredItem.slot)}</span>
-            </div>
-
-            <h1 id="featured-shop-title" style="margin: 0 0 8px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 900; line-height: 1.08; color: var(--card-heading);">
+          <div>
+            <h1 id="featured-shop-title" class="shop-featured-title">
               ${esc(featuredItem.name)}
             </h1>
 
-            <p style="margin: 0 0 14px; color: var(--card-text-muted); font-size: 16px;">
-              Rare items that only drop here. Pick one, then order it through a ticket in our Discord.
+            <p class="shop-featured-desc">
+              ${esc(featuredItem.description)}
             </p>
 
-            <ul class="product-perks" style="margin-bottom: 16px;">
-              ${featuredItem.perks.map((p) => `<li class="perk-chip">${esc(p)}</li>`).join("")}
-            </ul>
-
-            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-              <div class="product-price-tag" style="font-size: 24px;">
-                ${esc(featuredItem.priceText)}
-              </div>
+            <div style="display:flex; flex-direction:column; gap:8px; max-width: 320px;">
               <button
                 type="button"
-                class="cosmic-button"
-                data-open-item="${esc(featuredItem.id)}"
+                class="cosmic-button new-store-card__buy-button"
+                data-buy-now="${esc(featuredItem.id)}"
               >
-                Inspect Details
+                BUY ${esc(featuredItem.btnPriceText)}
               </button>
-              <a
-                class="cosmic-button cosmic-button--outline"
-                href="${SERVER_INFO.discordUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                class="cosmic-button new-store-card__cart-button"
+                data-add-cart="${esc(featuredItem.id)}"
+                aria-label="Tambah ${esc(featuredItem.name)} ke keranjang"
+                title="Tambah ke keranjang"
               >
-                Order via Discord
-              </a>
+                ${CART_ICON_SVG}
+              </button>
             </div>
           </div>
 
-          <div class="store-card-media shop-featured-media">
-            <img class="store-sunburst" src="${ASSETS.sunburst}" alt="" aria-hidden="true" />
-            <img
-              class="item-art px-art"
-              src="${featuredItem.icon}"
-              alt="${esc(featuredItem.name)}"
-            />
-            <div class="shop-token-bar">
-              <span>Slot: ${esc(featuredItem.slot)}</span>
-              <span>Ticket Order Only</span>
+          <div class="shop-featured-media-wrap">
+            <div class="shop-featured-media">
+              <img class="store-sunburst" src="${ASSETS.sunburst}" alt="" aria-hidden="true" />
+              <img
+                class="item-art px-art"
+                src="${featuredItem.image}"
+                alt="${esc(featuredItem.name)}"
+              />
+            </div>
+            <div class="shop-featured-contents">
+              ${featuredItem.contents
+                .map(
+                  (c) => `
+                <div class="card-content__item">
+                  <div class="card-content__image-background">
+                    <img class="px-art" src="${c.icon}" alt="" />
+                  </div>
+                  <span class="card-content__quantity">${esc(c.qty)}</span>
+                </div>
+              `
+                )
+                .join("")}
             </div>
           </div>
         </article>
       </section>
 
-      <!-- CATALOG HEADER, SEARCH & CATEGORY FILTERING -->
-      <section aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading" class="store-section-heading">Limited Items</h2>
-        <p class="store-section-sub">
-          All ${LIMITED_ITEMS.length} authentic RAW Private limited items. Filter by equipment slot, search perks, or inspect item details.
-        </p>
+      <!-- ALL SHOP SECTIONS (Show All, Centered Titles, No Category Pills, No Price Ranges) -->
+      <div class="shop-sections-stack">
+        ${SHOP_CATEGORIES.map((cat) => {
+          const catItems = SHOP_ITEMS.filter((i) => i.category === cat.id);
+          return `
+            <section aria-labelledby="cat-${esc(cat.id)}">
+              <h2 id="cat-${esc(cat.id)}" class="store-section-heading ${cat.decor ? "has-decor-clearance" : ""}">
+                ${esc(cat.label)}
+              </h2>
 
-        <div class="shop-controls">
-          <div class="shop-search-wrap">
-            <label for="shop-search" class="sr-only">Search limited items or perks</label>
-            <input
-              id="shop-search"
-              class="shop-search-input"
-              type="search"
-              placeholder="Search items, perks, drops..."
-              value="${esc(state.shopSearch)}"
-              autocomplete="off"
-            />
-          </div>
+              <div class="shop-grid">
+                ${catItems
+                  .map((item, idx) =>
+                    renderShopTile(item, { decor: idx === 0 ? cat.decor : null })
+                  )
+                  .join("")}
+              </div>
+            </section>
+          `;
+        }).join("")}
+      </div>
 
-          <div class="shop-filter-group" role="group" aria-label="Filter by Slot">
-            ${SLOT_FILTERS.map(
-              (slot) => `
-              <button
-                type="button"
-                class="filter-pill ${state.shopSlot === slot ? "is-active" : ""}"
-                data-shop-slot="${esc(slot)}"
-                aria-pressed="${state.shopSlot === slot ? "true" : "false"}"
-              >
-                ${esc(slot)}
-              </button>
-            `
-            ).join("")}
-          </div>
+      <!-- LIST KERANJANG (Bottom Focus) -->
+      <section id="cart-list" aria-labelledby="inline-cart-heading">
+        <h2 id="inline-cart-heading" class="store-section-heading">
+          Keranjang
+        </h2>
 
-          <div>
-            <label for="shop-sort" class="sr-only">Sort items</label>
-            <select id="shop-sort" class="shop-sort-select">
-              <option value="newest" ${state.shopSort === "newest" ? "selected" : ""}>Sort: Newest</option>
-              <option value="price-asc" ${state.shopSort === "price-asc" ? "selected" : ""}>Price: Low to High</option>
-              <option value="price-desc" ${state.shopSort === "price-desc" ? "selected" : ""}>Price: High to Low</option>
-            </select>
-          </div>
+        <div class="store-card cart-panel">
+          ${renderCartBody(state, { compact: true })}
         </div>
-
-        ${
-          items.length
-            ? `
-          <div class="shop-grid">
-            ${items
-              .map((item, idx) => renderShopTile(item, { showDecor: idx === 0 }))
-              .join("")}
-          </div>
-        `
-            : `
-          <div class="window" style="text-align:center; padding: 32px 18px;">
-            <img class="px-art" src="${ASSETS.faceWhoa}" alt="" style="width:64px; margin: 0 auto 10px;" />
-            <h3 style="margin:0 0 6px;">No matching limited items</h3>
-            <p style="margin:0 0 14px; color: var(--cream);">
-              Try clearing your search or switching back to the "All" slot filter.
-            </p>
-            <button type="button" class="gbtn gbtn-yellow" data-reset-shop="true">
-              Reset Filters
-            </button>
-          </div>
-        `
-        }
       </section>
     </div>
   `;

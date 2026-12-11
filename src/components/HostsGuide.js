@@ -9,7 +9,7 @@ export function renderHostsGuide(state) {
     <section class="window" aria-labelledby="join-heading">
       <header class="window-title">
         <div class="window-title-left">
-          <img class="px-art" src="${ASSETS.docPencil}" alt="" />
+          <img class="px-art" src="${ASSETS.guideBook}" alt="" />
           <h2 id="join-heading">Connect in One Minute</h2>
         </div>
         <button

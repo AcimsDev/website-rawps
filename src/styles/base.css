@@ -1,4 +1,44 @@
-/* Base Reset, Atmospheric Sky Scenery, Typography & Animations */
+/* Base Reset, Fonts (@font-face GROBOLD & Roboto), Rich Sky Scenery & Animations */
+@font-face {
+  font-family: "GROBOLD";
+  src: url("../../public/assets/GROBOLD.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../../public/assets/fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../../public/assets/fonts/Roboto-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../../public/assets/fonts/Roboto-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../../public/assets/fonts/Roboto-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -15,9 +55,9 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100dvh;
-  font-family: var(--font-quest);
+  font-family: var(--font-robotic);
   font-size: var(--fs-md);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text);
   background: var(--sky-grad) fixed;
   overflow-x: hidden;
@@ -65,41 +105,105 @@ a {
   overflow: hidden;
 }
 
+.sky-sun {
+  position: absolute;
+  top: 66px;
+  right: 3%;
+  width: clamp(68px, 8vw, 114px);
+  opacity: 0.9;
+  image-rendering: pixelated;
+}
+
 .sky-rainbow {
   position: absolute;
-  top: 72px;
-  right: 6%;
-  width: clamp(110px, 14vw, 200px);
+  top: 96px;
+  right: 9%;
+  width: clamp(105px, 13vw, 185px);
   opacity: 0.85;
   image-rendering: pixelated;
 }
 
 .sky-cloud {
   position: absolute;
-  width: clamp(120px, 15vw, 210px);
-  opacity: 0.92;
-  filter: drop-shadow(0 6px 0 rgba(11, 47, 64, 0.12));
+  width: clamp(120px, 15vw, 215px);
+  opacity: 0.94;
+  filter: drop-shadow(0 6px 0 rgba(11, 47, 64, 0.14));
 }
 
 .sky-cloud--1 {
-  top: 84px;
-  left: 4%;
+  top: 92px;
+  left: 3%;
   animation: cloudDrift 28s ease-in-out infinite alternate;
 }
 
 .sky-cloud--2 {
-  top: 165px;
-  right: 12%;
-  width: clamp(95px, 11vw, 155px);
+  top: 175px;
+  right: 14%;
+  width: clamp(110px, 13vw, 180px);
   animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
 }
 
 .sky-cloud--3 {
-  top: 340px;
-  left: 10%;
-  width: clamp(85px, 10vw, 140px);
-  opacity: 0.72;
+  top: 360px;
+  left: 8%;
+  width: clamp(100px, 12vw, 165px);
+  opacity: 0.85;
   animation: cloudDrift 40s ease-in-out infinite alternate;
+}
+
+.sky-cloud--4 {
+  top: 250px;
+  left: 24%;
+  width: clamp(90px, 10vw, 145px);
+  opacity: 0.72;
+  animation: cloudDrift 32s ease-in-out infinite alternate-reverse;
+}
+
+.sky-cloud--5 {
+  top: 470px;
+  right: 6%;
+  width: clamp(105px, 12vw, 170px);
+  opacity: 0.82;
+  animation: cloudDrift 36s ease-in-out infinite alternate;
+}
+
+.sky-cloud--6 {
+  top: 560px;
+  left: 16%;
+  width: clamp(95px, 11vw, 150px);
+  opacity: 0.68;
+  animation: cloudDrift 38s ease-in-out infinite alternate-reverse;
+}
+
+.sky-bird {
+  position: absolute;
+  top: 152px;
+  left: 44%;
+  width: 64px;
+  opacity: 0.85;
+  image-rendering: pixelated;
+  animation: cloudDrift 20s ease-in-out infinite alternate;
+}
+
+.sky-island {
+  position: absolute;
+  opacity: 0.55;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 0 rgba(11, 47, 64, 0.14));
+}
+
+.sky-island--left {
+  top: 410px;
+  left: -18px;
+  width: clamp(95px, 10vw, 145px);
+  animation: floatBob 6.8s ease-in-out infinite;
+}
+
+.sky-island--right {
+  top: 320px;
+  right: -12px;
+  width: clamp(78px, 8vw, 115px);
+  animation: floatBob 7.4s ease-in-out infinite 1s;
 }
 
 .sky-balloon {
@@ -109,24 +213,31 @@ a {
 }
 
 .sky-balloon--1 {
-  top: 120px;
-  left: 16%;
-  width: 68px;
+  top: 130px;
+  left: 17%;
+  width: 66px;
   animation: floatBob 6.5s ease-in-out infinite;
 }
 
 .sky-balloon--2 {
-  top: 230px;
+  top: 235px;
   right: 4%;
-  width: 44px;
+  width: 42px;
   animation: floatBob 5.2s ease-in-out infinite 0.7s;
 }
 
 .sky-balloon--3 {
-  top: 410px;
+  top: 430px;
   right: 14%;
-  width: 48px;
+  width: 44px;
   animation: floatBob 7s ease-in-out infinite 1.2s;
+}
+
+.sky-balloon--4 {
+  top: 520px;
+  left: 4%;
+  width: 42px;
+  animation: floatBob 5.8s ease-in-out infinite 0.4s;
 }
 
 .main-shell {
@@ -146,17 +257,19 @@ a {
 
 .container-shop {
   width: 100%;
-  max-width: var(--shop-max);
+  max-width: 1076px;
   margin-inline: auto;
   padding-inline: 16px;
 }
 
-/* Shop Section Gold Display Headings (Luckiest Guy) */
+/* Centered Xsolla-style Gold Section Headings (GROBOLD) */
 .store-section-heading {
-  margin: 0 0 22px;
+  margin: 0;
+  padding: 46px 0 38px;
+  text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 5vw, 3.65rem);
-  line-height: 1.08;
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+  line-height: 1.05;
   letter-spacing: 0.03em;
   font-weight: 400;
   text-transform: uppercase;
@@ -165,15 +278,11 @@ a {
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 1.2px #fd9904;
-  filter: drop-shadow(1px 3px 0 #000000);
+  filter: drop-shadow(1px 3px 1px #000000);
 }
 
-.store-section-sub {
-  margin: -12px 0 24px;
-  font-size: var(--fs-md);
-  color: #ffffff;
-  text-shadow: var(--ts);
-  max-width: 680px;
+.store-section-heading.has-decor-clearance {
+  padding-bottom: 72px;
 }
 
 .sr-only {
@@ -242,8 +351,16 @@ a {
   .main-shell {
     padding-bottom: 108px;
   }
-  .sky-balloon {
+  .sky-balloon,
+  .sky-island {
     display: none;
+  }
+  .store-section-heading {
+    padding: 24px 0 24px;
+    font-size: 2.15rem;
+  }
+  .store-section-heading.has-decor-clearance {
+    padding-bottom: 56px;
   }
 }
 

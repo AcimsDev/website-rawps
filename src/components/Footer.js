@@ -5,13 +5,15 @@ export function renderFooter() {
   return `
     <footer class="ground-footer">
       <div class="hills-stage" aria-hidden="true">
+        <div class="hills-layer hills-layer--mtn"></div>
         <div class="hills-layer hills-layer--back"></div>
         <div class="hills-layer hills-layer--mid"></div>
         <div class="hills-layer hills-layer--front"></div>
         <div class="ground-props">
           <img class="ground-prop ground-prop--bench" src="${ASSETS.bench}" alt="" />
           <img class="ground-prop ground-prop--flowers-1" src="${ASSETS.flowers1}" alt="" />
-          <img class="ground-prop ground-prop--tree" src="${ASSETS.pineTree}" alt="" />
+          <img class="ground-prop ground-prop--oak" src="${ASSETS.oakTree}" alt="" />
+          <img class="ground-prop ground-prop--tree" src="${ASSETS.growTree}" alt="" />
           <img class="ground-prop ground-prop--flowers-2" src="${ASSETS.flowers2}" alt="" />
         </div>
       </div>
@@ -20,7 +22,7 @@ export function renderFooter() {
         <div class="footer-inner">
           <div class="footer-brand">
             <div class="footer-logo-box">
-              <img class="px-art" src="${ASSETS.logoCrest}" alt="RAW Private Server Crest" />
+              <img src="${ASSETS.rawLogo}" alt="RAW Private Server Logo" />
             </div>
             <div>
               <div class="brand-title">RAW PRIVATE</div>

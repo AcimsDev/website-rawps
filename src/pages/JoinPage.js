@@ -8,7 +8,7 @@ export function renderJoinPage(state) {
       <section class="window" aria-labelledby="join-hero-title">
         <header class="window-title">
           <div class="window-title-left">
-            <img class="px-art" src="${ASSETS.wizard}" alt="" />
+            <img class="px-art" src="${ASSETS.terminal}" alt="" />
             <h1 id="join-hero-title">How to Join RAW Private</h1>
           </div>
           <span class="qpill qpill--lime">No Launcher • Hosts Only</span>
