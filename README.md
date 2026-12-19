@@ -1,5 +1,7 @@
 # RAWPS — Pratinjau frontend
 
+Mulai dari [panduan pengembang](AGENTS.md) untuk peta kode, alur Shop dan admin, penyimpanan lokal, serta pemeriksaan sebelum rilis.
+
 Panduan How to Play dan podium ada di beranda. Tautan `#/join` dan `#/leaderboard` langsung menuju bagian terkait. Ubah pemetaan IP hanya di `public/RAWPS-hosts.txt`. Pengaturan hostname publik, port game dan URL profil iOS ada di `src/data/connect.js`. PowerTunnel memakai URL HTTPS file tersebut saat situs dipublikasikan. Periksa bahwa URL menyajikan empat baris teks tanpa login atau redirect. Jangan gunakan URL preview privat.
 
 Jumlah pemain adalah demo. Keranjang lokal tetap tersedia. Pembayaran dinonaktifkan.
