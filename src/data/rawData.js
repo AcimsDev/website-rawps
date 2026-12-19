@@ -6,22 +6,17 @@ const asset = (relPath) =>
     .map((seg) => encodeURIComponent(seg))
     .join("/")}`;
 
-export function formatIDR(amount) {
-  return `Rp ${Number(amount || 0).toLocaleString("id-ID")}`;
-}
-
-export function formatBtnIDR(amount) {
-  return `IDR ${Number(amount || 0).toLocaleString("id-ID")}`;
+export function formatRB(amount) {
+  return Number(amount).toLocaleString("id-ID") + " RB";
 }
 
 export const ASSETS = {
   // Official RAW Private Logo & Brand Crests
-  rawLogo: asset("raw-logo.webp"),
+  rawLogo: asset("logo_raw.jpeg"),
   logoCrest: asset("GROWPASS.png"),
   wingedCrest: asset("1712467990877.png"),
   guildCrest: asset("External_3.png"),
   growpass: asset("shop/Growpass.png"),
-  qris: asset("shop/QRIS.jpg"),
   wl: asset("wl.png"),
   sb: asset("sb.png"),
   sunburst: asset("d_rlight.png"),
@@ -77,25 +72,15 @@ export const ASSETS = {
 export const SERVER_INFO = {
   name: "RAW Private Server",
   shortName: "RAW Private",
-  tagline: "Forged under the crimson moon.",
+  tagline: "RAW Private Server",
   description:
     "RAW is a Growtopia private server with custom items, living quests and an economy that stays fair.",
   subDescription:
     "Every system on RAW is written in house and checked item by item, so what you earn stays yours.",
-  footerTagline: "Come play under the crimson moon.",
+  footerTagline: "RAWPS",
   disclaimer: "© 2026 RAW Private Server. Not affiliated with Growtopia or Ubisoft.",
-  ip: "159.195.91.17",
-  maxPlayers: 8000,
-  statusEndpoint: "https://rawprivate.vercel.app/api/status",
   discordUrl: "https://discord.gg/rawps",
   discordHandle: "discord.gg/rawps",
-  hostsBlock: [
-    "159.195.91.17 growtopia1.com",
-    "159.195.91.17 growtopia2.com",
-    "159.195.91.17 www.growtopia1.com",
-    "159.195.91.17 www.growtopia2.com",
-    "159.195.91.17 growtopiagame.com",
-  ].join("\n"),
 };
 
 export const FEATURES = [
@@ -171,7 +156,7 @@ export const QUEST_TRACKS = [
     title: "Available Quests",
     description:
       "Pick up quests from Available, follow each task inside the RAW Private world, and claim your reward once completed.",
-    requirement: "Play in-game on 159.195.91.17",
+    requirement: "Play in-game on RAWPS",
     rewards: [
       { icon: ASSETS.chest, label: "Quest Rewards" },
       { icon: ASSETS.wingedCrest, label: "In-Game Claim" },
@@ -223,8 +208,8 @@ const shopItem = (id, order, name, category, priceNum, image, contents, extra = 
   name,
   category,
   priceNum,
-  priceText: formatIDR(priceNum),
-  btnPriceText: formatBtnIDR(priceNum),
+  priceText: formatRB(priceNum),
+  btnPriceText: formatRB(priceNum),
   image,
   contents: contents || [{ icon: image, qty: "x1" }],
   ...extra,
@@ -242,7 +227,7 @@ export const SHOP_ITEMS = [
     [{ icon: asset("shop/Growpass.png"), qty: "x1" }],
     {
       featured: true,
-      description: "Official RAW Private Pass — bayar via QRIS dan konfirmasi di discord.gg/rawps.",
+      description: "Growpass RAWPS · Demo. Top-up manual melalui Owner.",
     }
   ),
 
@@ -296,73 +281,6 @@ export const SHOP_ITEMS = [
   shopItem("wing-of-gragonoth", 31, "Wing Of Gragonoth", "Item Buff", 330000, asset("shop/item_buff/wingofgragonoth.png")),
   shopItem("black-hole-sword", 32, "Black Hole Sword", "Item Buff", 380000, asset("shop/item_buff/blackholesword.png")),
   shopItem("black-dragon-ancestral", 33, "Black Dragon Ancestral", "Item Buff", 500000, asset("shop/item_buff/Ancestral-dragon.png"), null, { featured: true }),
-];
-
-export const JOIN_PLATFORMS = [
-  {
-    id: "windows",
-    label: "Windows",
-    steps: [
-      "Press Win+R, type notepad, then right-click it and choose Run as administrator.",
-      "Open C:\\Windows\\System32\\drivers\\etc\\hosts",
-      "Paste the block below at the very bottom of the file.",
-      "Save with Ctrl+S and close Notepad.",
-      "Open Growtopia and log in.",
-    ],
-    links: [],
-  },
-  {
-    id: "macos",
-    label: "macOS",
-    steps: [
-      "Open Terminal and run: sudo nano /etc/hosts",
-      "Paste the block below at the bottom of the file.",
-      "Press Ctrl+X, then Y, then Enter to save.",
-      "Run: sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder",
-      "Open Growtopia and log in.",
-    ],
-    links: [],
-  },
-  {
-    id: "android-vhosts",
-    label: "Android (Virtual Hosts)",
-    steps: [
-      "Install Virtual Hosts from Google Play, or get it from F-Droid or GitHub.",
-      "Open the app and load the block below as its hosts file.",
-      "Press Start and allow the VPN connection. No root needed.",
-      "Open Growtopia and log in.",
-    ],
-    links: [
-      {
-        label: "Google Play",
-        url: "https://play.google.com/store/apps/details?id=com.github.xfalcon.vhosts",
-      },
-      {
-        label: "F-Droid",
-        url: "https://f-droid.org/packages/com.github.xfalcon.vhosts/",
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/x-falcon/Virtual-Hosts/releases/latest",
-      },
-    ],
-  },
-  {
-    id: "android-powertunnel",
-    label: "Android (PowerTunnel)",
-    steps: [
-      "Download PowerTunnel from GitHub and install the APK.",
-      "Open Plugins Settings and tap the gear next to Hosts.",
-      "Add the block below as manual Hosts entries.",
-      "Start PowerTunnel, then open Growtopia.",
-    ],
-    links: [
-      {
-        label: "PowerTunnel GitHub",
-        url: "https://github.com/krlvm/PowerTunnel-Android/releases/latest",
-      },
-    ],
-  },
 ];
 
 export const FOUNDER = {

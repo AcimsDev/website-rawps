@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#ebebff" stop-opacity=".22"/><stop offset="1" stop-color="#bbbccc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="world" cx=".67" cy=".56" r=".6"><stop offset=".78" stop-color="#09090b"/><stop offset=".94" stop-color="#161619"/><stop offset="1" stop-color="#63636a"/></radialGradient>
+    <pattern width="419" height="347" patternUnits="userSpaceOnUse" id="sky" fill="white">
+      <path stroke="white" opacity="0.25" stroke-width="1" stroke-linecap="round" d="M119 255h.1M361 31h.1M101 101h.1M26 226h.1M111 236h.1M347 167h.1M322 110h.1M277 109h.1M181 216h.1M249 14h.1M63 152h.1M114 151h.1M269 331h.1M415 129h.1M63 63h.1M206 41h.1M70 316h.1M15 120h.1M267 107h.1M297 52h.1M141 189h.1M13 91h.1M136 53h.1M201 167h.1M65 178h.1M224 293h.1M121 257h.1M51 134h.1M156 58h.1M228 179h.1M94 132h.1M150 327h.1M390 150h.1M284 166h.1M356 135h.1M197 310h.1M268 235h.1M90 313h.1M55 331h.1M316 239h.1M169 126h.1M131 133h.1M123 336h.1M323 117h.1M156 16h.1M313 329h.1M310 246h.1M181 322h.1M176 310h.1M388 153h.1M388 110h.1M127 306h.1M59 62h.1M198 52h.1M375 200h.1M80 260h.1M324 207h.1M399 311h.1M264 203h.1M170 208h.1M356 13h.1M320 286h.1M44 185h.1M38 52h.1M308 79h.1"/>
+      <path stroke="white" opacity="0.45" stroke-width="1.6" stroke-linecap="round" d="M89 68h.1M192 167h.1M154 142h.1M299 223h.1M205 252h.1M36 122h.1M204 59h.1M348 282h.1M175 98h.1M227 236h.1M221 184h.1M147 328h.1M354 16h.1M250 323h.1M182 32h.1M174 114h.1M415 49h.1M176 237h.1M163 231h.1M100 66h.1M372 58h.1M211 229h.1M10 181h.1M354 259h.1M98 256h.1M43 42h.1M120 102h.1"/>
+      <path stroke="white" opacity="0.75" stroke-width="2.2" stroke-linecap="round" d="M79 66h.1M3 20h.1M143 279h.1M266 82h.1M42 167h.1M390 8h.1M71 219h.1M404 184h.1"/>
+      <path d="M71 91l1 7 6 1-6 1-1 7-1-7-6-1 6-1z" opacity=".75"/>
+    </pattern>
+  </defs>
+  <rect width="1500" height="960" fill="#060609"/>
+  <g transform="rotate(-28 750 480)" fill="url(#halo)">
+    <ellipse cx="200" cy="445" rx="700" ry="195"/>
+    <ellipse cx="1230" cy="537" rx="890" ry="240"/>
+    <ellipse cx="1360" cy="507" rx="500" ry="52"/>
+  </g>
+  <rect width="1500" height="960" fill="url(#sky)"/>
+  <circle cx="1450" cy="1170" r="590" fill="url(#halo)"/>
+  <circle cx="1450" cy="1170" r="460" fill="url(#world)" stroke="#ddd" stroke-opacity=".42"/>
+</svg>

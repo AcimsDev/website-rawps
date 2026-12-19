@@ -24,11 +24,12 @@ export async function copyText(text, successMsg = "Copied to clipboard!") {
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
+      const copied = document.execCommand("copy");
       ta.remove();
+      if (!copied) throw new Error("Copy failed");
     }
     pushToast(successMsg);
   } catch {
-    pushToast("Unable to copy automatically — please copy manually.");
+    pushToast("Gagal menyalin. Pilih teks dan salin secara manual.");
   }
 }

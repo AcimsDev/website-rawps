@@ -1,5 +1,9 @@
+import { services } from "./services.js";
 // Centralized Reactive Application State with Cart Persistence
-import { SHOP_ITEMS } from "./data/rawData.js";
+export function cartLimit(id) {
+  const item = services.product(id);
+  return item ? Math.min(item.limit,item.stock ?? Infinity) : 0;
+}
 
 const CART_STORAGE_KEY = "rawps_shop_cart_v1";
 
@@ -9,10 +13,12 @@ function loadInitialCart() {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    const validIds = new Set(SHOP_ITEMS.map((i) => i.id));
-    return parsed
-      .filter((entry) => entry && validIds.has(entry.id) && Number(entry.qty) > 0)
-      .map((entry) => ({ id: entry.id, qty: Math.min(99, Math.floor(Number(entry.qty))) }));
+    const quantities = new Map();
+    for (const entry of parsed) {
+      if (!entry || !Number.isSafeInteger(entry.qty) || entry.qty <= 0 || !services.product(entry.id)) continue;
+      quantities.set(entry.id, Math.min(cartLimit(entry.id), (quantities.get(entry.id) || 0) + entry.qty));
+    }
+    return Array.from(quantities, ([id,qty])=>({id,qty})).filter(e=>e.qty>0);
   } catch {
     return [];
   }
@@ -30,25 +36,22 @@ const listeners = new Set();
 
 export const state = {
   route: "/",
-  status: {
-    loading: true,
-    online: null,
-    players: null,
-    max: 8000,
-    error: false,
-  },
+  status: services.status(),
+  query: "", category: "", rank: 0, panel: "",
   activeFeatureId: "black-card-bank",
   questTab: "all",
   cart: loadInitialCart(),
-  modalMode: null, // null | 'cart' | 'qris'
+  purchasePreviews: [],
+  modalMode: null, // null | 'cart' | 'detail'
   directBuyItemId: null,
+  hosts: null,
   joinPlatformId: "windows",
   toasts: [],
 };
 
 export function setState(patch) {
   Object.assign(state, patch);
-  listeners.forEach((fn) => fn(state));
+  listeners.forEach((fn) => fn(state, patch));
 }
 
 export function subscribe(fn) {
@@ -57,13 +60,13 @@ export function subscribe(fn) {
 }
 
 export function getCartDetails(currentState = state) {
-  const byId = new Map(SHOP_ITEMS.map((i) => [i.id, i]));
+
   const items = [];
   let totalCount = 0;
   let totalPrice = 0;
 
   for (const entry of currentState.cart) {
-    const item = byId.get(entry.id);
+    const item = services.product(entry.id);
     if (!item) continue;
     const subtotal = item.priceNum * entry.qty;
     items.push({ item, qty: entry.qty, subtotal });
@@ -75,22 +78,24 @@ export function getCartDetails(currentState = state) {
 }
 
 export function addToCart(itemId) {
-  const exists = SHOP_ITEMS.some((i) => i.id === itemId);
-  if (!exists) return;
+  const limit = cartLimit(itemId);
+  if (!limit) return false;
   const next = state.cart.map((e) => ({ ...e }));
   const found = next.find((e) => e.id === itemId);
   if (found) {
-    found.qty = Math.min(99, found.qty + 1);
+    if (found.qty >= limit) return false;
+    found.qty++;
   } else {
     next.push({ id: itemId, qty: 1 });
   }
   saveCart(next);
   setState({ cart: next });
+  return true;
 }
 
 export function updateCartQty(itemId, delta) {
   const next = state.cart
-    .map((e) => (e.id === itemId ? { ...e, qty: e.qty + delta } : e))
+    .map((e) => (e.id === itemId ? { ...e, qty: Math.min(cartLimit(itemId), e.qty + delta) } : e))
     .filter((e) => e.qty > 0);
   saveCart(next);
   setState({ cart: next });
@@ -102,6 +107,12 @@ export function removeFromCart(itemId) {
   setState({ cart: next });
 }
 
+export function reconcileCart() {
+  const cart = state.cart.map(({id,qty})=>({id,qty:Math.min(qty,cartLimit(id))})).filter(e=>e.qty>0);
+  saveCart(cart);
+  return cart;
+}
+
 export function clearCart() {
   saveCart([]);
   setState({ cart: [] });
@@ -111,9 +122,9 @@ let toastSeq = 0;
 export function pushToast(message) {
   const id = ++toastSeq;
   state.toasts = [...state.toasts, { id, message }];
-  listeners.forEach((fn) => fn(state));
+  listeners.forEach((fn) => fn(state, { toasts: true }));
   window.setTimeout(() => {
     state.toasts = state.toasts.filter((t) => t.id !== id);
-    listeners.forEach((fn) => fn(state));
+    listeners.forEach((fn) => fn(state, { toasts: true }));
   }, 2600);
 }

@@ -1,94 +1,40 @@
-import { ASSETS, FEATURES, SERVER_INFO, SHOP_ITEMS, STAFF_MEMBERS } from "../data/rawData.js";
-import { renderShopTile } from "../components/ShopCard.js";
+import { renderRanking } from "./Dashboard.js";
+import { bi } from "../components/Icon.js";
+import { ASSETS, FEATURES, SERVER_INFO } from "../data/rawData.js";
 import { renderHostsGuide } from "../components/HostsGuide.js";
 import { esc } from "../utils/html.js";
 
 export function renderHomePage(state) {
   const activeFeature =
     FEATURES.find((f) => f.id === state.activeFeatureId) || FEATURES[0];
-  const featuredPreview = SHOP_ITEMS.filter((item) => item.featured).slice(0, 4);
-
-  const playerLabel =
-    !state.status.loading && state.status.online && typeof state.status.players === "number"
-      ? `${state.status.players} / ${state.status.max}`
-      : `Up to ${SERVER_INFO.maxPlayers}`;
-
-  const statusBadge =
-    state.status.online === true ? "Server Online" : "Dedicated Server";
 
   return `
     <div class="container-quest page-stack">
-      <!-- HERO WINDOW -->
-      <section class="window" aria-labelledby="hero-heading">
-        <header class="window-title">
-          <div class="window-title-left">
-            <img src="${ASSETS.rawLogo}" alt="RAW Private Logo" style="border-radius:6px;" />
-            <h1>RAW Private Server</h1>
-          </div>
-          <span class="qpill qpill--lime">
-            ${statusBadge}
-          </span>
-        </header>
-
-        <div class="hero-grid">
-          <div>
-            <div class="hero-eyebrow">
-              <span>Growtopia Private Server</span>
-              <span>•</span>
-              <span>In-House Economy</span>
-            </div>
-
-            <div class="hero-server-name">RAW Private Server</div>
-
-            <h2 id="hero-heading" class="hero-title">
-              Forged under the <span>crimson moon.</span>
-            </h2>
-
-            <p class="hero-desc">${esc(SERVER_INFO.description)}</p>
-
-            <div class="hero-stats-strip">
-              <div class="hero-stat">
-                <span class="hero-stat-label">Server IP</span>
-                <span class="hero-stat-value">${esc(SERVER_INFO.ip)}</span>
-              </div>
-              <div class="hero-stat">
-                <span class="hero-stat-label">Capacity / Live</span>
-                <span class="hero-stat-value">${esc(playerLabel)}</span>
-              </div>
-              <div class="hero-stat">
-                <span class="hero-stat-label">Setup Required</span>
-                <span class="hero-stat-value">Hosts Only</span>
-              </div>
-            </div>
-
-            <div class="hero-ctas">
-              <a href="#/join" data-route="/join" class="gbtn gbtn-green gbtn-lg">
-                How to Join
-              </a>
-              <a href="#/quests" data-route="/quests" class="gbtn gbtn-yellow gbtn-lg">
-                Explore Quests
-              </a>
-              <a href="#/shop" data-route="/shop" class="cosmic-button">
-                Open Shop
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-stage">
-            <img class="hero-stage-side hero-stage-side--left px-art" src="${ASSETS.floatWoods}" alt="" aria-hidden="true" />
-            <img class="hero-stage-side hero-stage-side--right px-art" src="${ASSETS.floatTower}" alt="" aria-hidden="true" />
-            <img class="hero-stage-island px-art" src="${ASSETS.floatCastle}" alt="RAW Private Floating Citadel" />
-            <img class="hero-stage-mascot px-art" src="${ASSETS.wizard}" alt="RAW Private Guide" />
-          </div>
+      <section class="raw-hero" aria-label="RAWPS">
+        <h1><img width="1600" height="900" src="./public/assets/banner_raw.jpeg" alt="RAW Private Server"></h1>
+        <div class="hero-controls">
+          <span><i></i>${state.status.players} online <small>Demo</small></span>
+          <a href="#/join" data-route="/join">${bi("controller")} Play Now</a>
+          <a href="#/shop" data-route="/shop">${bi("shop")} Shop</a>
         </div>
       </section>
+      <a class="shop-invite" href="#/shop" data-route="/shop" aria-label="Buka RAWPS Shop">
+        <div>
+          <h2>RAWPS Shop</h2>
+          <p>Temukan role, title, dan item favoritmu.</p>
+          <span class="shop-link">${bi("shop")} Buka Shop</span>
+        </div>
+        <img src="./public/assets/model_shopbutton.png" width="2560" height="2560" alt="">
+      </a>
+      ${renderRanking(state.rank)}
+      ${renderHostsGuide(state)}
 
-      <!-- 5 IN-HOUSE FEATURES -->
+      <details class="more-features"><summary>Jelajahi fitur dalam game</summary>
       <section class="window" aria-labelledby="features-heading">
         <header class="window-title">
           <div class="window-title-left">
             <img class="px-art" src="${ASSETS.chest}" alt="" />
-            <h2 id="features-heading">Built Different, on Purpose.</h2>
+            <h2 id="features-heading">Fitur RAWPS</h2>
           </div>
           <span class="qpill qpill--gold">5 In-House Systems</span>
         </header>
@@ -140,60 +86,11 @@ export function renderHomePage(state) {
         </div>
       </section>
 
-      <!-- SHOP PREVIEW (Clean Centered Heading + Xsolla Cards) -->
-      <section class="container-shop" style="padding-inline:0;" aria-labelledby="home-limited-heading">
-        <h2 id="home-limited-heading" class="store-section-heading has-decor-clearance">
-          RAW Private Shop
-        </h2>
+      </details>
 
-        <div class="shop-grid" style="grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));">
-          ${featuredPreview
-            .map((item, idx) => renderShopTile(item, { decor: idx === 0 ? ASSETS.crateBlue : null }))
-            .join("")}
-        </div>
-
-        <div style="text-align:center; margin-top: 26px;">
-          <a href="#/shop" data-route="/shop" class="cosmic-button" style="min-height: 48px; padding: 10px 28px;">
-            Buka Semua Item Shop (${SHOP_ITEMS.length}) →
-          </a>
-        </div>
-      </section>
-
-      <!-- QUICK HOW TO JOIN -->
-      ${renderHostsGuide(state)}
-
-      <!-- COMMUNITY CTA -->
-      <section class="window" aria-labelledby="community-cta-heading">
-        <header class="window-title">
-          <div class="window-title-left">
-            <img class="px-art" src="${ASSETS.envelope}" alt="" />
-            <h2 id="community-cta-heading">Community, Staff &amp; House Rules</h2>
-          </div>
-        </header>
-
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
-          <div style="max-width: 660px;">
-            <p class="desc-text" style="margin: 0 0 8px; color: var(--cream);">
-              Meet RAWPS and the ${STAFF_MEMBERS.length}-member staff team keeping scripts, events, and server security fair — plus read the 5 house rules before trading.
-            </p>
-            <p class="desc-text" style="margin: 0; font-size: var(--fs-sm); color: var(--ice);">
-              Official community &amp; ticket appeals happen exclusively on ${esc(SERVER_INFO.discordHandle)}.
-            </p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="#/community" data-route="/community" class="gbtn gbtn-yellow">
-              View Staff &amp; Rules
-            </a>
-            <a
-              href="${SERVER_INFO.discordUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cosmic-button"
-            >
-              Join Discord
-            </a>
-          </div>
-        </div>
+      <section class="raw-community"><h2>RAWPS Community</h2>
+        <a href="#/community" data-route="/community">Staff &amp; Rules</a>
+        <a href="${SERVER_INFO.discordUrl}" target="_blank" rel="noopener noreferrer">${bi("discord")} Join Discord</a>
       </section>
     </div>
   `;

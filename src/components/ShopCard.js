@@ -1,19 +1,8 @@
-import { ASSETS } from "../data/rawData.js";
+import { rawbux } from "./PlayerAccount.js";
 import { esc } from "../utils/html.js";
 
-export const CART_ICON_SVG = `
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-    <path
-      d="M1.5 2.25H3.6L5.35 10.65C5.48 11.28 6.04 11.75 6.68 11.75H13.65C14.27 11.75 14.81 11.32 14.95 10.72L16.15 5.25H4.4"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <circle cx="7" cy="14.75" r="1.35" fill="currentColor" />
-    <circle cx="13.5" cy="14.75" r="1.35" fill="currentColor" />
-  </svg>
-`;
+import { countdown } from "./Countdown.js";
+import { bi } from "./Icon.js";
 
 export function renderShopTile(item, { decor = null } = {}) {
   return `
@@ -24,11 +13,10 @@ export function renderShopTile(item, { decor = null } = {}) {
           : ""
       }
 
-      <h3 class="product-tile-title">${esc(item.name)}</h3>
+      <h3 class="product-tile-title"><small>${esc(item.category)}</small>${esc(item.name)}</h3>
 
       <div class="store-card-media product-tile-art">
-        <img class="store-sunburst" src="${ASSETS.sunburst}" alt="" aria-hidden="true" />
-        <img class="item-art px-art" src="${item.image}" alt="${esc(item.name)}" />
+        <img loading="lazy" decoding="async" class="item-art px-art" src="${esc(item.image)}" alt="${esc(item.name)}" />
       </div>
 
       <div class="card-content" aria-label="Isi item ${esc(item.name)}">
@@ -37,7 +25,7 @@ export function renderShopTile(item, { decor = null } = {}) {
             (c) => `
           <div class="card-content__item">
             <div class="card-content__image-background">
-              <img class="px-art" src="${c.icon}" alt="" />
+              <img loading="lazy" decoding="async" class="px-art" src="${esc(c.icon)}" alt="" />
             </div>
             <span class="card-content__quantity">${esc(c.qty)}</span>
           </div>
@@ -46,22 +34,28 @@ export function renderShopTile(item, { decor = null } = {}) {
           .join("")}
       </div>
 
+      ${countdown(item.endsAt)}
+      <small>Stok ${item.stock ?? "∞"} · Maks. ${item.limit} per GrowID</small>
       <div class="product-actions">
         <button
           type="button"
           class="cosmic-button new-store-card__buy-button"
           data-buy-now="${esc(item.id)}"
+          aria-haspopup="dialog"
+          aria-label="Beli ${esc(item.name)} · ${esc(item.priceNum.toLocaleString("id-ID"))} RawBux"
         >
-          BUY ${esc(item.btnPriceText)}
+          <span class="buy-label">${bi("shop")} ${item.stock===0?"Habis":"Beli"}</span>
+          <span class="buy-price">${rawbux(item.priceNum)}</span>
         </button>
         <button
           type="button"
           class="cosmic-button new-store-card__cart-button"
+          ${item.stock===0?"disabled":""}
           data-add-cart="${esc(item.id)}"
           aria-label="Tambah ${esc(item.name)} ke keranjang"
           title="Tambah ke keranjang"
         >
-          ${CART_ICON_SVG}
+          ${bi("cart-plus")}
         </button>
       </div>
     </article>

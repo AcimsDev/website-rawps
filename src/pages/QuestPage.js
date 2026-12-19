@@ -69,7 +69,7 @@ export function renderQuestPage(state) {
           <div class="panel-deep" style="display:flex; align-items:center; gap:12px; margin-bottom: 12px;">
             <img class="px-art" src="${ASSETS.wizard}" alt="Quest Guide NPC" style="width:50px; height:50px; object-fit:contain;" />
             <p style="margin:0; font-size: var(--fs-xs); color: var(--ice);">
-              Live quest progress and daily reward claims run inside the RAW Private game server (${esc(SERVER_INFO.ip)}).
+              Live quest progress and daily reward claims run inside the RAW Private game server.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export function renderQuestPage(state) {
               <div style="font-size: var(--fs-sm); color: var(--ice);">
                 <strong>Note:</strong> RAW Private does not expose individual player quest logs publicly on the web. Below are the official quest tracks available in-game.
               </div>
-              <span class="qpill qpill--gold">IP: ${esc(SERVER_INFO.ip)}</span>
+              <span class="qpill qpill--gold">RAWPS</span>
             </div>
 
             <div class="qlist">
